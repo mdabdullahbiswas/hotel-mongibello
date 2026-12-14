@@ -1,0 +1,8 @@
+{
+  "description": "Luxury Sicilian hotel website with cinematic scroll journey and booking.",
+  "entry": "client/dist/index.html",
+  "name": "Hotel Mongibello",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "hotel-mongibello"
+}
