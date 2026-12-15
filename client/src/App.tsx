@@ -119,7 +119,7 @@ interface Scene {
 }
 const SCENES: Scene[] = [
   {
-    id: "start", img: beachImg, chapter: "START",
+    id: "start", img: heroImg, chapter: "START",
     title: { en: "Where the coral island meets the sea", bn: "যেখানে প্রবাল দ্বীপ মিশেছে সাগরে" },
     copy: {
       en: "On the coral shores of Saint Martin, Probal Dwip Resort welcomes you to clear blue water, soft sand and unhurried island days. Scroll to begin.",
@@ -165,33 +165,33 @@ const SCENES: Scene[] = [
     id: "pool", img: poolImg, chapter: "POOL",
     title: { en: "Swim toward the horizon", bn: "দিগন্তের দিকে সাঁতার" },
     copy: {
-      en: "The infinity edge melts into the blue of the Bay of Bengal. Slide the view — pool, or open sea?",
-      bn: "ইনফিনিটি পুলের কিনারা মিশে গেছে বঙ্গোপসাগরের নীলে। দৃশ্যটি স্লাইড করে দেখুন — পুল, নাকি খোলা সাগর?",
+      en: "A quiet pool tucked among coconut palms, steps from the coral shore. Slide the view — pool, or open sea?",
+      bn: "নারকেল গাছের ছায়ায় শান্ত পুল, প্রবাল তীর থেকে মাত্র কয়েক পা দূরে। দৃশ্যটি স্লাইড করে দেখুন — পুল, নাকি খোলা সাগর?",
     },
   },
   {
-    id: "gym", img: gymImg, chapter: "GYM",
+    id: "gym", img: gymImg, chapter: "MORNING",
     title: { en: "Morning energy, island light", bn: "সকালের উদ্যম, দ্বীপের আলো" },
     copy: {
-      en: "A bright fitness centre open from dawn, with modern equipment and sea-facing windows that make every workout feel lighter.",
-      bn: "ভোর থেকে খোলা আলো-ভরা ফিটনেস সেন্টার — আধুনিক সরঞ্জাম আর সাগরমুখী জানালা প্রতিটি ওয়ার্কআউটকে করে তুলবে হালকা।",
+      en: "Start with a barefoot walk on the morning sand, then the fitness centre from dawn — island light makes every workout feel lighter.",
+      bn: "সকালের বালিতে খালি পায়ে হাঁটা দিয়ে শুরু, তারপর ভোর থেকে খোলা ফিটনেস সেন্টার — দ্বীপের আলো প্রতিটি ওয়ার্কআউটকে করে তুলবে হালকা।",
     },
   },
   {
     id: "spa", img: spaImg, chapter: "SPA",
     title: { en: "Slow down, properly", bn: "ঠিকমতো ধীর হোন" },
     copy: {
-      en: "Coral-stone therapy, herbal steam and candlelit quiet. Ninety minutes here feels like a second holiday.",
-      bn: "প্রবাল-পাথরের থেরাপি, ভেষজ স্টিম আর মোমবাতির নীরবতা। এখানকার নব্বই মিনিট মানেই আরেকটি ছুটি।",
+      en: "A hammock under the coconut palms, herbal steam and sea-breeze quiet. Ninety minutes here feels like a second holiday.",
+      bn: "নারকেল গাছের নিচে হ্যামক, ভেষজ স্টিম আর সাগরের হাওয়ার নীরবতা। এখানকার নব্বই মিনিট মানেই আরেকটি ছুটি।",
     },
     cta: { en: "Explore the spa", bn: "স্পা দেখুন", target: "spa" },
   },
   {
     id: "beach", img: beachImg, chapter: "BEACH",
-    title: { en: "Your cabana is already open", bn: "আপনার ক্যাবানা ইতিমধ্যে খোলা" },
+    title: { en: "The beach is already waiting", bn: "সৈকত ইতিমধ্যে অপেক্ষা করছে" },
     copy: {
-      en: "Walk straight from the resort to our beach cabanas — shade, fresh coconut water and the Bay of Bengal at your feet.",
-      bn: "রিসোর্ট থেকে সরাসরি হেঁটে যান আমাদের বিচ ক্যাবানায় — ছায়া, তাজা ডাবের পানি আর পায়ের কাছে বঙ্গোপসাগর।",
+      en: "Walk straight from the resort to the sand — coconut-palm shade, fresh coconut water and the Bay of Bengal at your feet.",
+      bn: "রিসোর্ট থেকে সরাসরি হেঁটে যান বালির তীরে — নারকেল গাছের ছায়া, তাজা ডাবের পানি আর পায়ের কাছে বঙ্গোপসাগর।",
     },
   },
   {
@@ -205,7 +205,7 @@ const SCENES: Scene[] = [
   },
 ];
 
-const CHAPTER_BN: Record<string, string> = { START: "শুরু", ARRIVAL: "আগমন", RESORT: "রিসোর্ট", LOBBY: "লবি", SUITES: "স্যুট", POOL: "পুল", GYM: "জিম", SPA: "স্পা", BEACH: "সৈকত", SUNSET: "সূর্যাস্ত" };
+const CHAPTER_BN: Record<string, string> = { START: "শুরু", ARRIVAL: "আগমন", RESORT: "রিসোর্ট", LOBBY: "লবি", SUITES: "স্যুট", POOL: "পুল", MORNING: "সকাল", SPA: "স্পা", BEACH: "সৈকত", SUNSET: "সূর্যাস্ত" };
 const chapterLabel = (chapter: string, lang: Lang) => (lang === "bn" ? CHAPTER_BN[chapter] ?? chapter : chapter);
 
 const UI = {
@@ -916,14 +916,14 @@ function ProSections({ lang, displayFont }: { lang: Lang; displayFont: string })
   ];
 
   const gallery: { img: string; cap: { en: string; bn: string } }[] = [
-    { img: palaceImg, cap: { en: "The resort and its gardens", bn: "রিসোর্ট ও তার বাগান" } },
-    { img: lobbyImg, cap: { en: "The grand lobby", bn: "বিশাল লবি" } },
+    { img: palaceImg, cap: { en: "Beach cottages under the palms", bn: "নারকেল গাছের নিচে বিচ কটেজ" } },
+    { img: lobbyImg, cap: { en: "The open-air lobby cottage", bn: "খোলা হাওয়ার লবি কটেজ" } },
     { img: suiteImg, cap: { en: "Coral Sea Suite", bn: "প্রবাল সাগর স্যুট" } },
-    { img: poolImg, cap: { en: "Infinity pool at golden hour", bn: "সোনালি আলোয় ইনফিনিটি পুল" } },
-    { img: diningImg, cap: { en: "Terrace dining at dusk", bn: "সন্ধ্যায় টেরেস ডাইনিং" } },
-    { img: spaImg, cap: { en: "The candlelit spa", bn: "মোমবাতির আলোয় স্পা" } },
-    { img: beachImg, cap: { en: "Private beach club cabanas", bn: "প্রাইভেট বিচ ক্লাবের ক্যাবানা" } },
-    { img: gymImg, cap: { en: "Fitness salon", bn: "ফিটনেস স্যালন" } },
+    { img: poolImg, cap: { en: "Pool among coconut palms", bn: "নারকেল বাগানে পুল" } },
+    { img: diningImg, cap: { en: "Thatched dining terrace by the sea", bn: "সাগরপাড়ে ছাউনি-ঢাকা ডাইনিং টেরেস" } },
+    { img: spaImg, cap: { en: "Hammock rest by the sea", bn: "সাগরপাড়ে হ্যামকে বিশ্রাম" } },
+    { img: beachImg, cap: { en: "Coconut palms on the coral shore", bn: "প্রবাল তীরে নারকেল গাছ" } },
+    { img: gymImg, cap: { en: "Morning walk on the sand", bn: "বালির তীরে সকালের হাঁটা" } },
     { img: sunsetImg, cap: { en: "Sunset over the Bay of Bengal", bn: "বঙ্গোপসাগরে সূর্যাস্ত" } },
   ];
 
@@ -1287,7 +1287,7 @@ function InfoSections({ lang, displayFont }: { lang: Lang; displayFont: string }
     <>
       <section id="dining" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-10">
         <div className="grid items-center gap-6 md:grid-cols-2">
-          <img src={diningImg} alt="Terrace dining over the sea at dusk" className="h-72 w-full rounded-3xl object-cover shadow-md" loading="lazy" />
+          <img src={diningImg} alt="Thatched-roof dining terrace facing the sea at Saint Martin" className="h-72 w-full rounded-3xl object-cover shadow-md" loading="lazy" />
           <div>
             <h2 className={`${displayFont} text-4xl font-semibold`}>{t.menuTitle}</h2>
             <p className={`mt-3 text-sm leading-relaxed text-[var(--dim)] ${bn ? "f-bn" : ""}`}>
@@ -1326,7 +1326,7 @@ function InfoSections({ lang, displayFont }: { lang: Lang; displayFont: string }
               ))}
             </ul>
           </div>
-          <img src={spaImg} alt="Candlelit spa treatment room" className="order-1 h-72 w-full rounded-3xl object-cover shadow-md md:order-2" loading="lazy" />
+          <img src={spaImg} alt="Hammock under coconut palms beside the sea" className="order-1 h-72 w-full rounded-3xl object-cover shadow-md md:order-2" loading="lazy" />
         </div>
       </section>
 
