@@ -1,0 +1,29 @@
+name: Unzip upload
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip over repo
+        run: |
+          set -e
+          rm -rf /tmp/unzip && mkdir -p /tmp/unzip
+          unzip -o *.zip -d /tmp/unzip
+          # If zip contains a single top folder, use its contents as root
+          count=$(find /tmp/unzip -mindepth 1 -maxdepth 1 | wc -l)
+          if [ "$count" = "1" ] && [ -d "$(find /tmp/unzip -mindepth 1 -maxdepth 1)" ]; then
+            src="$(find /tmp/unzip -mindepth 1 -maxdepth 1)"
+          else
+            src=/tmp/unzip
+          fi
+          cp -a "$src"/. .
+          rm -f *.zip
+          rm -rf .github
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add site files" || echo "nothing to commit"
+          git push
