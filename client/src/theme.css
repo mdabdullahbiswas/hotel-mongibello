@@ -86,3 +86,8 @@ body { font-family: "Jost", "Hind Siliguri", system-ui, sans-serif; }
     min-height: 2.25rem;
   }
 }
+
+/* Smooth journey scrolling */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+#journey img { backface-visibility: hidden; transform: translateZ(0); }

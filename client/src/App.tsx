@@ -349,30 +349,51 @@ export function App() {
     };
   }, [intro]);
 
-  // ---- journey scroll progress ----
+  // ---- journey scroll progress (damped, butter-smooth) ----
   const journeyRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
   useEffect(() => {
-    // Listen on the shell's scroll container (see pageScroller): a window
-    // scroll listener never fires inside the Muse shell, which froze the
-    // whole cinematic journey on its first scene.
-    const scroller = pageScroller();
+    // Listen on window AND document: on the public site the window scrolls,
+    // inside the Muse shell its root element does — scroll events from
+    // either reach window/document, so this works in both. A rAF loop
+    // eases the displayed progress toward the real scroll position
+    // (lerp), which removes the steppy/jerky scene changes.
     let raf = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const el = journeyRef.current;
-        if (!el) return;
-        const total = el.offsetHeight - window.innerHeight;
-        const p = total > 0 ? Math.min(1, Math.max(0, -el.getBoundingClientRect().top / total)) : 0;
-        setProgress(p);
-      });
+    let target = 0;
+    let current = 0;
+    let running = false;
+    const measure = () => {
+      const el = journeyRef.current;
+      if (!el) return 0;
+      const total = el.offsetHeight - window.innerHeight;
+      return total > 0 ? Math.min(1, Math.max(0, -el.getBoundingClientRect().top / total)) : 0;
     };
-    onScroll();
-    const target: HTMLElement | Window = scroller ?? window;
-    target.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => { target.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
+    const tick = () => {
+      current += (target - current) * 0.085;
+      if (Math.abs(target - current) < 0.0004) {
+        current = target;
+        setProgress(current);
+        running = false;
+        return;
+      }
+      setProgress(current);
+      raf = requestAnimationFrame(tick);
+    };
+    const kick = () => {
+      target = measure();
+      if (!running) { running = true; raf = requestAnimationFrame(tick); }
+    };
+    target = current = measure();
+    setProgress(current);
+    window.addEventListener("scroll", kick, { passive: true });
+    document.addEventListener("scroll", kick, { passive: true, capture: true });
+    window.addEventListener("resize", kick);
+    return () => {
+      window.removeEventListener("scroll", kick);
+      document.removeEventListener("scroll", kick, true);
+      window.removeEventListener("resize", kick);
+      cancelAnimationFrame(raf);
+    };
   }, []);
   const activeScene = Math.min(SCENES.length - 1, Math.floor(progress * SCENES.length));
   const goScene = (i: number) => {
@@ -495,13 +516,13 @@ export function App() {
             const scale = 1.14 - Math.min(0.14, Math.abs(local) * 0.1);
             const drift = local * -46;
             return (
-              <div key={scene.id} className="absolute inset-0" style={{ opacity, pointerEvents: opacity > 0.6 ? "auto" : "none" }} aria-hidden={opacity <= 0.6}>
+              <div key={scene.id} className="absolute inset-0" style={{ opacity, visibility: Math.abs(local) > 1.25 ? "hidden" : "visible", pointerEvents: opacity > 0.6 ? "auto" : "none", willChange: "opacity" }} aria-hidden={opacity <= 0.6}>
                 <img
                   src={scene.img}
                   alt={scene.title.en}
                   className="h-full w-full object-cover"
-                  style={{ transform: `scale(${scale}) translateY(${drift}px)`, transition: "transform 120ms linear" }}
-                  loading={i < 2 ? "eager" : "lazy"}
+                  style={{ transform: `scale(${scale}) translateY(${drift}px)`, willChange: "transform" }}
+                  loading={i < 2 ? "eager" : "lazy"} decoding="async" fetchPriority={i === 0 ? "high" : undefined}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#04101a]/85 via-transparent to-[#04101a]/35" />
                 {scene.id === "start" && (
