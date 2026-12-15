@@ -4,7 +4,7 @@ import {
 Baby, BadgePercent, BedDouble, CalendarDays, CalendarCheck, Car, Check,
 ChevronDown, ChevronLeft, ChevronRight, Clock, Coffee, CreditCard, Dumbbell,
 Heart, Mail, MapPin, Moon, PawPrint, Phone, Send, ShieldCheck, Sparkles,
-Star, Sun, Tv, Umbrella, Users, UtensilsCrossed, Waves, Wifi, Wind, Wine, X,
+Star, Sun, Tv, Umbrella, Users, UtensilsCrossed, Waves, Wifi, Wind, CupSoda, X,
 } from "lucide-react";
 import { actionFields } from "@hatch/space-sdk/fields" with { type: "macro" };
 import type { Actions } from "../../server/src/actions";
@@ -73,19 +73,19 @@ interface RoomDef {
 const ROOMS: RoomDef[] = [
   {
     id: "etna-suite", img: suiteImg, price: 48500, capacity: 3, size: 68,
-    name: { en: "Etna View Suite", bn: "এটনা ভিউ স্যুট" },
+    name: { en: "Coral Sea Suite", bn: "প্রবাল সাগর স্যুট" },
     desc: {
-      en: "Top-floor suite with a wraparound balcony facing Mount Etna and the Ionian Sea, marble bathroom and a private lounge.",
-      bn: "সবচেয়ে উপরের তলার স্যুট — চারপাশের বারান্দা থেকে মাউন্ট এটনা আর আয়োনিয়ান সাগর, মার্বেল বাথরুম আর নিজস্ব লাউঞ্জ।",
+      en: "A serene top-floor suite with a wraparound balcony over the Bay of Bengal, a marble bathroom and a private lounge.",
+      bn: "সবচেয়ে উপরের তলায় প্রশান্ত স্যুট — চারপাশের বারান্দা থেকে বঙ্গোপসাগরের বিস্তীর্ণ দৃশ্য, মার্বেল বাথরুম ও নিজস্ব লাউঞ্জ।",
     },
-    perks: { en: ["Volcano-view balcony", "Breakfast included", "Private lounge"], bn: ["আগ্নেয়গিরি-ভিউ বারান্দা", "নাশতা অন্তর্ভুক্ত", "নিজস্ব লাউঞ্জ"] },
+    perks: { en: ["Sea-view balcony", "Breakfast included", "Private lounge"], bn: ["সাগরমুখী বারান্দা", "নাশতা অন্তর্ভুক্ত", "নিজস্ব লাউঞ্জ"] },
   },
   {
     id: "sea-view-deluxe", img: room2Img, price: 32750, capacity: 2, size: 46,
     name: { en: "Sea View Deluxe", bn: "সি ভিউ ডিলাক্স" },
     desc: {
-      en: "Wake to the sea through arched French doors, with a balcony made for slow Sicilian mornings.",
-      bn: "খিলান-আকৃতির ফরাসি দরজা দিয়ে ঘুম ভাঙবে সাগরের দিকে তাকিয়ে — ধীর সিসিলিয়ান সকালের জন্য বারান্দা।",
+      en: "Wake to the sound of the waves, with a private balcony made for slow island mornings.",
+      bn: "ঢেউয়ের শব্দে ঘুম ভাঙবে; নিজস্ব বারান্দাটি ধীর, প্রশান্ত দ্বীপ-সকালের জন্য তৈরি।",
     },
     perks: { en: ["Sea-view balcony", "Breakfast included", "Rain shower"], bn: ["সাগর-ভিউ বারান্দা", "নাশতা অন্তর্ভুক্ত", "রেইন শাওয়ার"] },
   },
@@ -93,17 +93,17 @@ const ROOMS: RoomDef[] = [
     id: "garden-classic", img: room3Img, price: 21900, capacity: 2, size: 34,
     name: { en: "Garden Classic", bn: "গার্ডেন ক্লাসিক" },
     desc: {
-      en: "A calm room over the lemon gardens, with hand-painted Sicilian tiles and a deep soaking tub.",
-      bn: "লেবু বাগানের উপরে শান্ত একটি রুম — হাতে আঁকা সিসিলিয়ান টাইলস আর গভীর বাথটাব।",
+      en: "A calm room above the coconut garden, with handcrafted coral-stone details and a deep soaking tub.",
+      bn: "নারকেল বাগানের ওপরে শান্ত একটি রুম — হাতে তৈরি প্রবাল-পাথরের কারুকাজ ও গভীর বাথটাব।",
     },
-    perks: { en: ["Garden terrace", "Soaking tub", "Lemon-grove view"], bn: ["বাগান টেরেস", "বাথটাব", "লেবু বাগানের ভিউ"] },
+    perks: { en: ["Garden terrace", "Soaking tub", "Coconut-grove view"], bn: ["বাগান টেরেস", "বাথটাব", "নারকেল বাগানের দৃশ্য"] },
   },
   {
     id: "palace-family", img: palaceImg, price: 56400, capacity: 5, size: 92,
-    name: { en: "Palace Family Residence", bn: "প্যালেস ফ্যামিলি রেসিডেন্স" },
+    name: { en: "Dwip Family Residence", bn: "দ্বীপ ফ্যামিলি রেসিডেন্স" },
     desc: {
-      en: "Two bedrooms, a dining salon and the palace's grandest terrace — the whole family under one frescoed ceiling.",
-      bn: "দুটি বেডরুম, ডাইনিং স্যালন আর প্যালেসের সবচেয়ে বড় টেরেস — পুরো পরিবার এক ফ্রেস্কো-ছাদের নিচে।",
+      en: "Two bedrooms, a dining lounge and our grandest sea-facing terrace — space for the whole family to unwind together.",
+      bn: "দুটি বেডরুম, ডাইনিং লাউঞ্জ ও সাগরমুখী সবচেয়ে বড় টেরেস — পুরো পরিবারের একসঙ্গে স্বস্তিতে থাকার প্রশস্ত আয়োজন।",
     },
     perks: { en: ["2 bedrooms", "Dining salon", "Grand terrace"], bn: ["২টি বেডরুম", "ডাইনিং স্যালন", "বিশাল টেরেস"] },
   },
@@ -119,36 +119,36 @@ interface Scene {
 }
 const SCENES: Scene[] = [
   {
-    id: "start", img: heroImg, chapter: "START",
-    title: { en: "A Sicilian legend, waking at sunset", bn: "সূর্যাস্তে জেগে ওঠা এক সিসিলিয়ান কিংবদন্তি" },
+    id: "start", img: beachImg, chapter: "START",
+    title: { en: "Where the coral island meets the sea", bn: "যেখানে প্রবাল দ্বীপ মিশেছে সাগরে" },
     copy: {
-      en: "High above the Ionian Sea, under the gaze of Mount Etna, Hotel Mongibello has welcomed travellers since 1957. Scroll — the road is waiting.",
-      bn: "আয়োনিয়ান সাগরের অনেক উপরে, মাউন্ট এটনার চোখের সামনে — ১৯৫৭ সাল থেকে অতিথিদের স্বাগত জানাচ্ছে হোটেল মঙ্গিবেলো। স্ক্রল করুন — রাস্তাটা অপেক্ষা করছে।",
+      en: "On the coral shores of Saint Martin, Probal Dwip Resort welcomes you to clear blue water, soft sand and unhurried island days. Scroll to begin.",
+      bn: "সেন্টমার্টিনের প্রবাল-ঘেরা তীরে স্বচ্ছ নীল জল, নরম বালি আর ধীর দ্বীপ-জীবনের প্রশান্তিতে স্বাগতম প্রবাল দ্বীপ রিসোর্টে। শুরু করতে স্ক্রল করুন।",
     },
     cta: { en: "Begin the journey", bn: "যাত্রা শুরু করুন", target: "journey" },
   },
   {
     id: "arrival", img: arrivalImg, chapter: "ARRIVAL",
-    title: { en: "One kilometre of anticipation", bn: "এক কিলোমিটার অপেক্ষার উত্তেজনা" },
+    title: { en: "Arrive by sea, unwind at once", bn: "সাগরপথে পৌঁছেই প্রশান্তি" },
     copy: {
-      en: "The coast road bends through Taormina, Etna smoking softly ahead — then the sign: HOTEL, 1 KM. Valets in gold take your keys at the gate.",
-      bn: "তাওরমিনার উপকূলের রাস্তা বাঁক নেয়, সামনে এটনার মৃদু ধোঁয়া — তারপর সাইনবোর্ড: HOTEL, 1 KM। গেটে সোনালি পোশাকের ভ্যালে আপনার চাবি নিয়ে নেবে।",
+      en: "Step off the boat at Saint Martin jetty and our team will welcome you, help with your luggage and bring you to the resort.",
+      bn: "সেন্টমার্টিন জেটিতে নৌকা থেকে নামলেই আমাদের টিম আপনাকে স্বাগত জানাবে, মালপত্রে সহায়তা করবে এবং রিসোর্টে পৌঁছে দেবে।",
     },
   },
   {
-    id: "palace", img: palaceImg, chapter: "PALACE",
-    title: { en: "The palace above the sea", bn: "সাগরের উপরে প্রাসাদ" },
+    id: "palace", img: palaceImg, chapter: "RESORT",
+    title: { en: "A resort shaped by the island", bn: "দ্বীপের ছোঁয়ায় গড়া রিসোর্ট" },
     copy: {
-      en: "A 19th-century palazzo wrapped in gardens and bougainvillea, every terrace angled toward the water and the volcano.",
-      bn: "ঊনবিংশ শতকের পালাৎজো, বাগান আর বোগেনভিলিয়ায় মোড়া — প্রতিটি টেরেসের মুখ সাগর আর আগ্নেয়গিরির দিকে।",
+      en: "Coconut palms, coral-stone paths and open terraces — every corner is arranged to keep the sea in view.",
+      bn: "নারকেল গাছ, প্রবাল-পাথরের পথ আর খোলা টেরেস — প্রতিটি কোণ সাজানো হয়েছে সাগরকে চোখের সামনে রেখে।",
     },
   },
   {
     id: "lobby", img: lobbyImg, chapter: "LOBBY",
     title: { en: "Step inside the story", bn: "গল্পের ভেতরে পা রাখুন" },
     copy: {
-      en: "Oil paintings, chandeliers and the smell of lemon polish. Check-in takes a minute; the welcome granita takes longer, on purpose.",
-      bn: "তৈলচিত্র, ঝাড়বাতি আর লেবুর পালিশের গন্ধ। চেক-ইন এক মিনিটে শেষ; স্বাগত গ্রানিতাটা ইচ্ছে করেই একটু দেরিতে আসে।",
+      en: "A cool, light-filled lobby, a refreshing welcome drink and check-in in minutes — your island holiday starts here.",
+      bn: "শীতল, আলো-ভরা লবি, সতেজ স্বাগত পানীয় আর কয়েক মিনিটেই চেক-ইন — আপনার দ্বীপ-ছুটি শুরু এখান থেকেই।",
     },
     cta: { en: "Book your stay", bn: "আপনার স্টে বুক করুন", target: "booking" },
   },
@@ -156,33 +156,33 @@ const SCENES: Scene[] = [
     id: "suites", img: suiteImg, chapter: "SUITES",
     title: { en: "Rooms that face the horizon", bn: "দিগন্তের দিকে মুখ করা রুম" },
     copy: {
-      en: "Four kinds of rooms, one promise: you will watch the sun come up over the sea at least once, coffee in hand, saying nothing.",
-      bn: "চার ধরনের রুম, একটাই প্রতিশ্রুতি: অন্তত একদিন কফি হাতে চুপচাপ সাগরের উপর সূর্যোদয় দেখবেন।",
+      en: "Four room types, one promise: at least one quiet sunrise over the Bay of Bengal, coffee in hand.",
+      bn: "চার ধরনের রুম, একটাই প্রতিশ্রুতি: অন্তত একদিন কফি হাতে বঙ্গোপসাগরের ওপর নীরব সূর্যোদয় দেখবেন।",
     },
     cta: { en: "See rooms & prices", bn: "রুম ও দাম দেখুন", target: "rooms" },
   },
   {
     id: "pool", img: poolImg, chapter: "POOL",
-    title: { en: "Swim toward the volcano", bn: "আগ্নেয়গিরির দিকে সাঁতার" },
+    title: { en: "Swim toward the horizon", bn: "দিগন্তের দিকে সাঁতার" },
     copy: {
-      en: "The infinity edge pours into the valley, Etna standing guard at the far end. Slide the view — pool, or volcano?",
-      bn: "ইনফিনিটি পুলের কিনারা গড়িয়ে পড়ে উপত্যকায়, দূর প্রান্তে পাহারায় এটনা। ভিউটা স্লাইড করে দেখুন — পুল, নাকি আগ্নেয়গিরি?",
+      en: "The infinity edge melts into the blue of the Bay of Bengal. Slide the view — pool, or open sea?",
+      bn: "ইনফিনিটি পুলের কিনারা মিশে গেছে বঙ্গোপসাগরের নীলে। দৃশ্যটি স্লাইড করে দেখুন — পুল, নাকি খোলা সাগর?",
     },
   },
   {
     id: "gym", img: gymImg, chapter: "GYM",
-    title: { en: "Morning strength, Sicilian light", bn: "সকালের শক্তি, সিসিলিয়ান আলো" },
+    title: { en: "Morning energy, island light", bn: "সকালের উদ্যম, দ্বীপের আলো" },
     copy: {
-      en: "A full fitness salon open from dawn — Technogym equipment, a trainer on request, and windows that make cardio easy.",
-      bn: "ভোর থেকে খোলা পূর্ণাঙ্গ ফিটনেস স্যালন — টেকনোজিম সরঞ্জাম, চাইলে ট্রেইনার, আর জানালা যা কার্ডিও সহজ করে দেয়।",
+      en: "A bright fitness centre open from dawn, with modern equipment and sea-facing windows that make every workout feel lighter.",
+      bn: "ভোর থেকে খোলা আলো-ভরা ফিটনেস সেন্টার — আধুনিক সরঞ্জাম আর সাগরমুখী জানালা প্রতিটি ওয়ার্কআউটকে করে তুলবে হালকা।",
     },
   },
   {
     id: "spa", img: spaImg, chapter: "SPA",
     title: { en: "Slow down, properly", bn: "ঠিকমতো ধীর হোন" },
     copy: {
-      en: "Volcanic-stone massages, citrus steam and candlelit quiet. Ninety minutes here feels like a second holiday.",
-      bn: "আগ্নেয় পাথরের ম্যাসাজ, সাইট্রাস স্টিম আর মোমবাতির নীরবতা। এখানকার নব্বই মিনিট মানে আরেকটা ছুটি।",
+      en: "Coral-stone therapy, herbal steam and candlelit quiet. Ninety minutes here feels like a second holiday.",
+      bn: "প্রবাল-পাথরের থেরাপি, ভেষজ স্টিম আর মোমবাতির নীরবতা। এখানকার নব্বই মিনিট মানেই আরেকটি ছুটি।",
     },
     cta: { en: "Explore the spa", bn: "স্পা দেখুন", target: "spa" },
   },
@@ -190,25 +190,28 @@ const SCENES: Scene[] = [
     id: "beach", img: beachImg, chapter: "BEACH",
     title: { en: "Your cabana is already open", bn: "আপনার ক্যাবানা ইতিমধ্যে খোলা" },
     copy: {
-      en: "A private lift drops you to the hotel's own beach club — white cabanas, cold spritz, and the Ionian at your feet.",
-      bn: "নিজস্ব লিফটে নেমে যান হোটেলের প্রাইভেট বিচ ক্লাবে — সাদা ক্যাবানা, ঠান্ডা স্প্রিৎজ, আর পায়ের কাছে আয়োনিয়ান সাগর।",
+      en: "Walk straight from the resort to our beach cabanas — shade, fresh coconut water and the Bay of Bengal at your feet.",
+      bn: "রিসোর্ট থেকে সরাসরি হেঁটে যান আমাদের বিচ ক্যাবানায় — ছায়া, তাজা ডাবের পানি আর পায়ের কাছে বঙ্গোপসাগর।",
     },
   },
   {
     id: "sunset", img: sunsetImg, chapter: "SUNSET",
     title: { en: "And then, the sunset", bn: "আর তারপর, সূর্যাস্ত" },
     copy: {
-      en: "Every evening ends the same way: the sky turns to apricot, Etna turns violet, and nobody reaches for their phone. Stay for it.",
-      bn: "প্রতিটি সন্ধ্যা শেষ হয় একইভাবে: আকাশ হয় এপ্রিকট রঙের, এটনা বেগুনি — আর কেউ ফোনের দিকে হাত বাড়ায় না। থেকে যান এই দৃশ্যের জন্য।",
+      en: "As the sun sinks into the Bay of Bengal, the sky turns gold and rose. Stay a little longer — this is Saint Martin at its finest.",
+      bn: "বঙ্গোপসাগরে সূর্য ডুবলে আকাশ হয়ে ওঠে সোনালি ও গোলাপি। আরেকটু থেকে যান — এটাই সেন্টমার্টিনের সবচেয়ে সুন্দর রূপ।",
     },
     cta: { en: "Reserve your sunset", bn: "আপনার সূর্যাস্ত রিজার্ভ করুন", target: "booking" },
   },
 ];
 
+const CHAPTER_BN: Record<string, string> = { START: "শুরু", ARRIVAL: "আগমন", RESORT: "রিসোর্ট", LOBBY: "লবি", SUITES: "স্যুট", POOL: "পুল", GYM: "জিম", SPA: "স্পা", BEACH: "সৈকত", SUNSET: "সূর্যাস্ত" };
+const chapterLabel = (chapter: string, lang: Lang) => (lang === "bn" ? CHAPTER_BN[chapter] ?? chapter : chapter);
+
 const UI = {
   en: {
     rooms: "Rooms", dining: "Dining", spa: "Spa", experiences: "Experiences", contact: "Contact",
-    book: "Book", skip: "Skip intro", est: "EST. 1957 · SICILIA",
+    book: "Book", skip: "Skip intro", est: "SAINT MARTIN · BANGLADESH",
     checkIn: "Check-in", checkOut: "Check-out", guests: "Guests", search: "Check availability",
     perNight: "/ night", sleeps: "Sleeps", size: "m²", save: "Save room", saved: "Saved",
     bookNow: "Book now", soldOut: "Sold out for these dates", left: "left",
@@ -218,11 +221,11 @@ const UI = {
     bkash: "bKash", nagad: "Nagad", card: "Card", cash: "Pay at hotel",
     total: "Total", confirmBooking: "Confirm booking", bookingDone: "Booking confirmed!",
     bookingCode: "Confirmation code", done: "Done", close: "Close",
-    from: "From", menuTitle: "Dining at Mongibello", spaTitle: "Spa & Wellness",
+    from: "From", menuTitle: "Dining at Probal Dwip", spaTitle: "Spa & Wellness",
     expTitle: "Experiences", reviewsNote: "All prices in Bangladeshi taka (৳).",
-    footerTag: "Hotel Mongibello · Taormina, Sicily — a palace above the Ionian Sea since 1957.",
-    slideLabel: "Slide the view", poolWord: "Pool", volcanoWord: "Volcano",
-    journeyHint: "Scroll to travel through the hotel",
+    footerTag: "Probal Dwip Resort · Saint Martin — a premium island escape on the Bay of Bengal.",
+    slideLabel: "Slide the view", poolWord: "Pool", volcanoWord: "Open sea",
+    journeyHint: "Scroll to explore the resort",
     errName: "Please enter the guest name.", errPhone: "Please enter a valid phone number.",
     processing: "Processing…", checkDates: "Choose dates to see live availability.",
     availFor: "Availability for", tapChapter: "Chapters",
@@ -232,38 +235,38 @@ const UI = {
     reception: "Reception — open 24 hours, every day",
     newsletter: "Offers in your inbox", emailPh: "Email address", subscribe: "Subscribe",
     newsletterCopy: "Seasonal offers, new experiences and members-only rates — about once a month, never spam.",
-    subscribed: "You're subscribed — welcome to Mongibello.", alreadySub: "This email is already subscribed.",
+    subscribed: "You are subscribed — welcome to Probal Dwip Resort.", alreadySub: "This email is already subscribed.",
     explore: "Explore", rights: "All rights reserved.",
     payNote: "We accept bKash, Nagad, cards and cash at the hotel.",
     codeLabel: "Code", viewPhoto: "View photo", closePhoto: "Close photo",
   },
   bn: {
     rooms: "রুম", dining: "ডাইনিং", spa: "স্পা", experiences: "অভিজ্ঞতা", contact: "যোগাযোগ",
-    book: "বুক করুন", skip: "ইন্ট্রো এড়িয়ে যান", est: "EST. 1957 · SICILIA",
-    checkIn: "চেক-ইন", checkOut: "চেক-আউট", guests: "অতিথি", search: "খালি আছে কিনা দেখুন",
-    perNight: "/ রাত", sleeps: "ঘুমায়", size: "বর্গমিটার", save: "রুম সেভ করুন", saved: "সেভ করা",
+    book: "বুক করুন", skip: "ইন্ট্রো এড়িয়ে যান", est: "সেন্টমার্টিন · বাংলাদেশ",
+    checkIn: "চেক-ইন", checkOut: "চেক-আউট", guests: "অতিথি", search: "রুম খালি আছে কিনা দেখুন",
+    perNight: "/ রাত", sleeps: "সর্বোচ্চ অতিথি", size: "বর্গমিটার", save: "রুম সেভ করুন", saved: "সেভ করা",
     bookNow: "এখনই বুক করুন", soldOut: "এই তারিখে শেষ", left: "বাকি",
-    fitsNo: "আপনাদের জন্য ছোট", yourBookings: "আপনার বুকিং", noBookings: "এখনো কোনো বুকিং নেই — নিশ্চিত স্টেগুলো এখানে দেখা যাবে।",
+    fitsNo: "এই রুমে অতিথি সংখ্যা বেশি", yourBookings: "আপনার বুকিং", noBookings: "এখনো কোনো বুকিং নেই — নিশ্চিত স্টেগুলো এখানে দেখা যাবে।",
     cancel: "বাতিল করুন", cancelled: "বাতিল", confirmed: "নিশ্চিত", nights: "রাত", night: "রাত",
     name: "অতিথির নাম", phone: "ফোন নম্বর", payment: "পেমেন্টের মাধ্যম",
     bkash: "বিকাশ", nagad: "নগদ", card: "কার্ড", cash: "হোটেলে পেমেন্ট",
     total: "মোট", confirmBooking: "বুকিং নিশ্চিত করুন", bookingDone: "বুকিং নিশ্চিত হয়েছে!",
     bookingCode: "কনফার্মেশন কোড", done: "সম্পন্ন", close: "বন্ধ করুন",
-    from: "শুরু", menuTitle: "মঙ্গিবেলোতে ডাইনিং", spaTitle: "স্পা ও ওয়েলনেস",
+    from: "শুরু", menuTitle: "প্রবাল দ্বীপে ডাইনিং", spaTitle: "স্পা ও ওয়েলনেস",
     expTitle: "অভিজ্ঞতা", reviewsNote: "সব দাম বাংলাদেশি টাকায় (৳)।",
-    footerTag: "হোটেল মঙ্গিবেলো · তাওরমিনা, সিসিলি — ১৯৫৭ সাল থেকে আয়োনিয়ান সাগরের উপরে এক প্রাসাদ।",
-    slideLabel: "ভিউ স্লাইড করুন", poolWord: "পুল", volcanoWord: "আগ্নেয়গিরি",
-    journeyHint: "হোটেলের ভেতর দিয়ে যেতে স্ক্রল করুন",
+    footerTag: "প্রবাল দ্বীপ রিসোর্ট · সেন্টমার্টিন — বঙ্গোপসাগরের তীরে প্রিমিয়াম দ্বীপ-অবকাশ।",
+    slideLabel: "দৃশ্য স্লাইড করুন", poolWord: "পুল", volcanoWord: "খোলা সাগর",
+    journeyHint: "রিসোর্টটি ঘুরে দেখতে স্ক্রল করুন",
     errName: "অতিথির নাম লিখুন।", errPhone: "সঠিক ফোন নম্বর দিন।",
-    processing: "প্রক্রিয়াকরণ চলছে…", checkDates: "লাইভ অ্যাভেইলেবিলিটি দেখতে তারিখ বেছে নিন।",
-    availFor: "অ্যাভেইলেবিলিটি:", tapChapter: "অধ্যায়",
+    processing: "প্রক্রিয়াকরণ চলছে…", checkDates: "রুম খালি আছে কিনা দেখতে তারিখ বেছে নিন।",
+    availFor: "নির্বাচিত তারিখ:", tapChapter: "অধ্যায়",
     offers: "বিশেষ অফার", amenities: "হোটেলের সুবিধাসমূহ", gallery: "গ্যালারি",
     reviews: "অতিথিদের মতামত", stayInfo: "জানা ভালো", faqTitle: "সাধারণ জিজ্ঞাসা",
     contactTitle: "যোগাযোগ ও দিকনির্দেশনা", directions: "দিকনির্দেশনা দেখুন",
     reception: "রিসেপশন — প্রতিদিন ২৪ ঘণ্টা খোলা",
     newsletter: "অফার পাবেন ইনবক্সে", emailPh: "ইমেইল ঠিকানা", subscribe: "সাবস্ক্রাইব করুন",
     newsletterCopy: "ঋতুভিত্তিক অফার, নতুন অভিজ্ঞতা আর সদস্যদের বিশেষ দর — মাসে প্রায় একবার, স্প্যাম কখনোই নয়।",
-    subscribed: "সাবস্ক্রাইব হয়ে গেছে — মঙ্গিবেলোতে স্বাগতম।", alreadySub: "এই ইমেইলটি আগেই সাবস্ক্রাইব করা আছে।",
+    subscribed: "সাবস্ক্রাইব সম্পন্ন হয়েছে — প্রবাল দ্বীপ রিসোর্টে স্বাগতম।", alreadySub: "এই ইমেইলটি আগেই সাবস্ক্রাইব করা আছে।",
     explore: "ঘুরে দেখুন", rights: "সর্বস্বত্ব সংরক্ষিত।",
     payNote: "আমরা বিকাশ, নগদ, কার্ড এবং হোটেলে নগদ পেমেন্ট গ্রহণ করি।",
     codeLabel: "কোড", viewPhoto: "ছবি দেখুন", closePhoto: "ছবি বন্ধ করুন",
@@ -273,20 +276,13 @@ const UI = {
 function LionMark({ size = 92 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 100 100" fill="none" aria-hidden="true" className="lion-glow">
-      <circle cx="50" cy="50" r="46" stroke="#d4af5a" strokeWidth="1.6" opacity="0.85" />
+      <circle cx="50" cy="50" r="46" stroke="#d4af5a" strokeWidth="1.6" opacity="0.9" />
       <circle cx="50" cy="50" r="41" stroke="#d4af5a" strokeWidth="0.7" opacity="0.5" />
-      {Array.from({ length: 12 }).map((_, i) => {
-        const a = (i * 30 * Math.PI) / 180;
-        const x1 = 50 + Math.cos(a) * 27, y1 = 50 + Math.sin(a) * 27;
-        const x2 = 50 + Math.cos(a) * 35, y2 = 50 + Math.sin(a) * 35;
-        return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#d4af5a" strokeWidth="2.4" strokeLinecap="round" />;
-      })}
-      <circle cx="50" cy="50" r="24" fill="#122b3a" stroke="#d4af5a" strokeWidth="1.4" />
-      <path d="M38 44c2-5 7-8 12-8s10 3 12 8c1 3 0 6-2 8l-3 10h-4l-1-6h-4l-1 6h-4l-3-10c-2-2-3-5-2-8Z" fill="#e9c979" />
-      <circle cx="44.5" cy="47" r="1.7" fill="#122b3a" />
-      <circle cx="55.5" cy="47" r="1.7" fill="#122b3a" />
-      <path d="M47 53h6l-3 3.4L47 53Z" fill="#122b3a" />
-      <path d="M50 56.4v3M45 62c1.6 1.2 3.4 1.8 5 1.8s3.4-.6 5-1.8" stroke="#122b3a" strokeWidth="1.5" strokeLinecap="round" fill="none" />
+      <circle cx="50" cy="50" r="34" fill="#0d3b4c" stroke="#d4af5a" strokeWidth="1.2" />
+      <circle cx="50" cy="39" r="10" fill="#e9c979" />
+      <path d="M24 58c6-5 12-5 18 0s12 5 18 0 12-5 16-1" stroke="#7fd1d9" strokeWidth="3" strokeLinecap="round" />
+      <path d="M28 68c6-5 12-5 18 0s12 5 18 0 8-4 12-2" stroke="#e2703a" strokeWidth="3" strokeLinecap="round" />
+      <path d="M50 49v7M43 52l4 4M57 52l-4 4" stroke="#e2703a" strokeWidth="2.4" strokeLinecap="round" />
     </svg>
   );
 }
@@ -333,7 +329,7 @@ export function App() {
     document.documentElement.dataset.theme = theme;
     safeSet("mb-theme", theme);
   }, [theme]);
-  useEffect(() => { safeSet("mb-lang", lang); }, [lang]);
+  useEffect(() => { safeSet("mb-lang", lang); document.title = lang === "bn" ? "প্রবাল দ্বীপ রিসোর্ট · সেন্টমার্টিন" : "Probal Dwip Resort · Saint Martin"; }, [lang]);
   useEffect(() => {
     if (!intro) return;
     const id = setTimeout(() => setIntro(false), 3400);
@@ -448,11 +444,11 @@ export function App() {
         >
           <LionMark size={110} />
           <p className="mt-6 text-[11px] font-medium tracking-[0.45em] text-[#d4af5a]">{t.est}</p>
-          <h1 className="f-display mt-3 text-5xl font-semibold tracking-wide text-[#f5ecd7] sm:text-6xl">
-            HOTEL<br />MONGIBELLO
+          <h1 className={`${bn ? "f-bn-display" : "f-display"} mt-3 text-5xl font-semibold tracking-wide text-[#f5ecd7] sm:text-6xl`}>
+            {bn ? <>প্রবাল দ্বীপ<br />রিসোর্ট</> : <>PROBAL DWIP<br />RESORT</>}
           </h1>
           <p className={`mt-3 text-sm text-[#9db4bf] ${bn ? "f-bn" : ""}`}>
-            {bn ? "সিসিলি · তাওরমিনা · আয়োনিয়ান সাগরের উপরে" : "Sicilia · Taormina · Above the Ionian Sea"}
+            {bn ? "সেন্টমার্টিন · বঙ্গোপসাগরের প্রবাল তীরে" : "Saint Martin · On the coral shores of the Bay of Bengal"}
           </p>
           <button
             type="button"
@@ -467,10 +463,10 @@ export function App() {
       {/* ---------- HEADER ---------- */}
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/30 bg-[#dff3f8]/85 pt-safe backdrop-blur-md dark:bg-[#0e2431]/85" style={{ background: "color-mix(in srgb, var(--ice) 82%, transparent)" }}>
         <div className="mx-auto flex max-w-6xl items-center gap-2 px-3 py-2 sm:gap-4 sm:px-5">
-          <button type="button" onClick={() => scrollPageTo(0)} className="flex shrink-0 items-center gap-1.5 text-left sm:gap-2" aria-label="Hotel Mongibello — top">
+          <button type="button" onClick={() => scrollPageTo(0)} className="flex shrink-0 items-center gap-1.5 text-left sm:gap-2" aria-label={bn ? "প্রবাল দ্বীপ রিসোর্ট — শুরুতে যান" : "Probal Dwip Resort — back to top"}>
             <LionMark size={30} />
             <span className="leading-none">
-              <span className="f-display block text-[15px] font-bold tracking-[0.1em] sm:text-lg sm:tracking-[0.14em]" style={{ color: "var(--text)" }}>MONGIBELLO</span>
+              <span className={`${bn ? "f-bn-display" : "f-display"} block text-[15px] font-bold tracking-[0.1em] sm:text-lg sm:tracking-[0.14em]`} style={{ color: "var(--text)" }}>{bn ? "প্রবাল দ্বীপ" : "PROBAL DWIP"}</span>
               <span className="mt-0.5 hidden text-[9px] font-medium tracking-[0.35em] text-[var(--dim)] min-[420px]:block">{t.est}</span>
             </span>
           </button>
@@ -527,12 +523,12 @@ export function App() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#04101a]/85 via-transparent to-[#04101a]/35" />
                 {scene.id === "start" && (
                   <div className="absolute right-[7%] top-[24%] rotate-2 rounded-md border-4 border-[#1c5d8f] bg-[#eaf6fb] px-3 py-2 text-center shadow-xl sm:right-[12%]">
-                    <p className="text-[10px] font-bold tracking-[0.25em] text-[#1c5d8f]">HOTEL →</p>
-                    <p className="f-display text-xl font-bold leading-none text-[#0d2735]">1 KM</p>
+                    <p className="text-[10px] font-bold tracking-[0.25em] text-[#1c5d8f]">{bn ? "প্রবাল দ্বীপ রিসোর্ট" : "PROBAL DWIP RESORT"}</p>
+                    <p className="f-display text-lg font-bold leading-none text-[#0d2735]">{bn ? "পশ্চিম সৈকত" : "WEST BEACH"}</p>
                   </div>
                 )}
                 <div className="absolute inset-x-0 bottom-0 pb-24 pl-5 pr-16 sm:pl-10 sm:pr-24" style={{ transform: `translateY(${Math.max(0, (1 - Math.max(0, 1 - Math.abs(local))) * 30)}px)` }}>
-                  <p className="text-[11px] font-semibold tracking-[0.5em] text-[#e9c979]">{scene.chapter}</p>
+                  <p className="text-[11px] font-semibold tracking-[0.5em] text-[#e9c979]">{chapterLabel(scene.chapter, lang)}</p>
                   <h2 className={`${displayFont} mt-2 max-w-xl text-4xl font-semibold leading-[1.05] text-white sm:text-6xl`}>
                     {scene.title[lang]}
                   </h2>
@@ -542,7 +538,7 @@ export function App() {
                       <div className="relative h-28 overflow-hidden rounded-xl">
                         <img src={poolImg} alt={t.poolWord} className="absolute inset-0 h-full w-full object-cover" />
                         <div className="absolute inset-0 overflow-hidden" style={{ width: `${poolSlide}%` }}>
-                          <img src={palaceImg} alt={t.volcanoWord} className="absolute inset-0 h-full max-w-none object-cover" style={{ width: "28rem" }} />
+                          <img src={beachImg} alt={t.volcanoWord} className="absolute inset-0 h-full max-w-none object-cover" style={{ width: "28rem" }} />
                         </div>
                         <span className="absolute left-2 top-2 rounded-full bg-black/55 px-2.5 py-0.5 text-[11px] font-semibold text-white">{t.volcanoWord}</span>
                         <span className="absolute right-2 top-2 rounded-full bg-black/55 px-2.5 py-0.5 text-[11px] font-semibold text-white">{t.poolWord}</span>
@@ -596,10 +592,10 @@ export function App() {
                 key={s.id}
                 type="button"
                 onClick={() => goScene(i)}
-                aria-label={`${t.tapChapter}: ${s.chapter}`}
+                aria-label={`${t.tapChapter}: ${chapterLabel(s.chapter, lang)}`}
                 className={`min-h-8 rounded-full px-2.5 text-[10px] font-semibold tracking-[0.18em] backdrop-blur-sm transition ${i === activeScene ? "bg-[#d4af5a] text-[#1c1503]" : "bg-black/35 text-white/75"}`}
               >
-                {s.chapter}
+                {chapterLabel(s.chapter, lang)}
               </button>
             ))}
           </div>
@@ -723,13 +719,13 @@ export function App() {
 
       {/* ---------- FINALE / FOOTER ---------- */}
       <footer className="relative overflow-hidden">
-        <img src={sunsetImg} alt="Sunset over the Ionian Sea" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+        <img src={sunsetImg} alt="Sunset over the Bay of Bengal at Saint Martin" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
         <div className="absolute inset-0 bg-gradient-to-b from-[#04101a]/75 via-[#04101a]/55 to-[#04101a]/90" />
         <div className="relative mx-auto max-w-6xl px-5 pb-10 pt-16 text-white">
           <div className="flex flex-col items-center text-center">
             <LionMark size={72} />
             <p className="mt-4 text-[11px] font-medium tracking-[0.45em] text-[#e9c979]">{t.est}</p>
-            <h2 className="f-display mt-2 text-4xl font-semibold tracking-wide sm:text-5xl">HOTEL MONGIBELLO</h2>
+            <h2 className={`${bn ? "f-bn-display" : "f-display"} mt-2 text-4xl font-semibold tracking-wide sm:text-5xl`}>{bn ? "প্রবাল দ্বীপ রিসোর্ট" : "PROBAL DWIP RESORT"}</h2>
             <div className="mt-3 flex items-center gap-1 text-[#e9c979]" aria-label="5 star hotel">
               {Array.from({ length: 5 }).map((_, i) => <Star key={i} size={14} fill="#e9c979" />)}
             </div>
@@ -764,9 +760,9 @@ export function App() {
             <div>
               <h3 className={`text-xs font-bold uppercase tracking-[0.25em] text-[#e9c979] ${bn ? "f-bn normal-case tracking-normal text-sm" : ""}`}>{t.contact}</h3>
               <ul className={`mt-3 space-y-2.5 text-sm text-white/85 ${bn ? "f-bn" : ""}`}>
-                <li className="flex items-start gap-2"><MapPin size={15} className="mt-0.5 shrink-0" /> Via Pirandello 21, 98039 Taormina ME, Sicilia</li>
-                <li><a href="tel:+3909420001957" className="inline-flex min-h-8 items-center gap-2 hover:text-white"><Phone size={15} /> +39 0942 000 1957</a></li>
-                <li><a href="mailto:stay@hotelmongibello.example" className="inline-flex min-h-8 items-center gap-2 hover:text-white"><Mail size={15} /> stay@hotelmongibello.example</a></li>
+                <li className="flex items-start gap-2"><MapPin size={15} className="mt-0.5 shrink-0" /> West Beach, Saint Martin Island, Teknaf, Cox's Bazar</li>
+                <li><a href="tel:+8801700000001" className="inline-flex min-h-8 items-center gap-2 hover:text-white"><Phone size={15} /> +880 1700-000001</a></li>
+                <li><a href="mailto:stay@probaldwip.example" className="inline-flex min-h-8 items-center gap-2 hover:text-white"><Mail size={15} /> stay@probaldwip.example</a></li>
                 <li className="flex items-start gap-2"><Clock size={15} className="mt-0.5 shrink-0" /> {t.reception}</li>
               </ul>
             </div>
@@ -774,7 +770,7 @@ export function App() {
 
           <div className="mx-auto mt-10 max-w-4xl border-t border-white/20 pt-5 text-center">
             <p className={`text-xs text-white/70 ${bn ? "f-bn" : ""}`}>
-              © {bnDigits("2026", lang)} Hotel Mongibello · {t.rights} {t.payNote}
+              © {bnDigits("2026", lang)} {bn ? "প্রবাল দ্বীপ রিসোর্ট" : "Probal Dwip Resort"} · {t.rights} {t.payNote}
             </p>
           </div>
         </div>
@@ -886,12 +882,12 @@ function ProSections({ lang, displayFont }: { lang: Lang; displayFont: string })
     },
     {
       tag: { en: "Couples", bn: "দম্পতিদের জন্য" },
-      title: { en: "Honeymoon at the Etna Suite", bn: "এটনা স্যুটে হানিমুন" },
+      title: { en: "Honeymoon in the Coral Sea Suite", bn: "প্রবাল সাগর স্যুটে হানিমুন" },
       desc: {
-        en: "20% off the Etna View Suite, a couples' candlelit spa ritual and a sunset aperitivo on the house.",
-        bn: "এটনা ভিউ স্যুটে ২০% ছাড়, দম্পতিদের মোমবাতি স্পা রিচুয়াল আর বাড়ির তরফে সূর্যাস্তের আপেরিতিভো।",
+        en: "Enjoy 20% off the Coral Sea Suite, a candlelit couples' spa ritual and a complimentary sunset drink.",
+        bn: "প্রবাল সাগর স্যুটে ২০% ছাড়, দম্পতিদের জন্য মোমবাতির আলোয় স্পা এবং সৌজন্য সূর্যাস্ত-পানীয়।",
       },
-      code: "AMORE",
+      code: "HONEYMOON",
     },
     {
       tag: { en: "Plan ahead", bn: "আগে থেকে পরিকল্পনা" },
@@ -911,32 +907,32 @@ function ProSections({ lang, displayFont }: { lang: Lang; displayFont: string })
     { icon: <Sparkles size={20} />, label: { en: "Spa & sauna", bn: "স্পা ও সনা" } },
     { icon: <Dumbbell size={20} />, label: { en: "Fitness centre", bn: "ফিটনেস সেন্টার" } },
     { icon: <UtensilsCrossed size={20} />, label: { en: "Terrace restaurant", bn: "টেরেস রেস্টুরেন্ট" } },
-    { icon: <Wine size={20} />, label: { en: "Bar & lounge", bn: "বার ও লাউঞ্জ" } },
+    { icon: <CupSoda size={20} />, label: { en: "Café & lounge", bn: "ক্যাফে ও লাউঞ্জ" } },
     { icon: <Coffee size={20} />, label: { en: "Breakfast from 6:30 AM", bn: "সকাল ৬:৩০ থেকে নাশতা" } },
     { icon: <Clock size={20} />, label: { en: "24-hour room service", bn: "২৪ ঘণ্টা রুম সার্ভিস" } },
-    { icon: <Car size={20} />, label: { en: "Free parking & valet", bn: "ফ্রি পার্কিং ও ভ্যালে" } },
+    { icon: <Car size={20} />, label: { en: "Jetty pickup assistance", bn: "জেটি থেকে পিকআপ সহায়তা" } },
     { icon: <Wind size={20} />, label: { en: "Climate control in every room", bn: "প্রতিটি রুমে এসি" } },
     { icon: <Tv size={20} />, label: { en: "Smart TV & minibar", bn: "স্মার্ট টিভি ও মিনিবার" } },
   ];
 
   const gallery: { img: string; cap: { en: string; bn: string } }[] = [
-    { img: palaceImg, cap: { en: "The palace and its gardens", bn: "প্রাসাদ ও তার বাগান" } },
+    { img: palaceImg, cap: { en: "The resort and its gardens", bn: "রিসোর্ট ও তার বাগান" } },
     { img: lobbyImg, cap: { en: "The grand lobby", bn: "বিশাল লবি" } },
-    { img: suiteImg, cap: { en: "Etna View Suite", bn: "এটনা ভিউ স্যুট" } },
+    { img: suiteImg, cap: { en: "Coral Sea Suite", bn: "প্রবাল সাগর স্যুট" } },
     { img: poolImg, cap: { en: "Infinity pool at golden hour", bn: "সোনালি আলোয় ইনফিনিটি পুল" } },
     { img: diningImg, cap: { en: "Terrace dining at dusk", bn: "সন্ধ্যায় টেরেস ডাইনিং" } },
     { img: spaImg, cap: { en: "The candlelit spa", bn: "মোমবাতির আলোয় স্পা" } },
     { img: beachImg, cap: { en: "Private beach club cabanas", bn: "প্রাইভেট বিচ ক্লাবের ক্যাবানা" } },
     { img: gymImg, cap: { en: "Fitness salon", bn: "ফিটনেস স্যালন" } },
-    { img: sunsetImg, cap: { en: "Sunset over the Ionian", bn: "আয়োনিয়ানের উপর সূর্যাস্ত" } },
+    { img: sunsetImg, cap: { en: "Sunset over the Bay of Bengal", bn: "বঙ্গোপসাগরে সূর্যাস্ত" } },
   ];
 
   const reviews: { name: string; from: { en: string; bn: string }; stars: number; text: { en: string; bn: string } }[] = [
     {
-      name: "Charlotte W.", from: { en: "London, UK", bn: "লন্ডন, যুক্তরাজ্য" }, stars: 5,
+      name: "Farhana R.", from: { en: "Chattogram, Bangladesh", bn: "চট্টগ্রাম, বাংলাদেশ" }, stars: 5,
       text: {
-        en: "We watched Etna turn violet from the pool every single evening. The staff remembered our names — and our granita order — from day one.",
-        bn: "প্রতিদিন সন্ধ্যায় পুল থেকে এটনাকে বেগুনি হতে দেখেছি। কর্মীরা প্রথম দিন থেকেই আমাদের নাম — আর গ্রানিতার অর্ডার — মনে রেখেছিলেন।",
+        en: "We watched the sun melt into the sea every evening. The team remembered our names — and our favourite drinks — from day one.",
+        bn: "প্রতিদিন সন্ধ্যায় পুল থেকে সূর্যাস্ত দেখেছি। টিম প্রথম দিন থেকেই আমাদের নাম ও পছন্দের পানীয় মনে রেখেছিলেন।",
       },
     },
     {
@@ -947,17 +943,17 @@ function ProSections({ lang, displayFont }: { lang: Lang; displayFont: string })
       },
     },
     {
-      name: "Giulia R.", from: { en: "Milan, Italy", bn: "মিলান, ইতালি" }, stars: 5,
+      name: "Arif & Nusrat", from: { en: "Sylhet, Bangladesh", bn: "সিলেট, বাংলাদেশ" }, stars: 5,
       text: {
-        en: "Nonna Rosa's cooking class was the highlight of our honeymoon. We still make her pasta at home, badly, but with love.",
-        bn: "নন্না রোসার রান্নার ক্লাস ছিল আমাদের হানিমুনের সেরা অংশ। তার পাস্তা এখনো বাড়িতে বানাই — খারাপভাবে, কিন্তু ভালোবাসা দিয়ে।",
+        en: "The seafood barbecue under the palms was the highlight of our honeymoon — fresh, generous and beautifully served.",
+        bn: "নারকেল গাছের নিচে সিফুড বারবিকিউ ছিল আমাদের হানিমুনের সেরা অভিজ্ঞতা — তাজা, পরিপূর্ণ ও সুন্দরভাবে পরিবেশিত।",
       },
     },
     {
       name: "James & Priya", from: { en: "Singapore", bn: "সিঙ্গাপুর" }, stars: 4,
       text: {
-        en: "A grand old palace that still feels personal. The beach lift is genius, breakfast on the terrace is unmissable, and the spa is worth every taka.",
-        bn: "পুরনো প্রাসাদ, অথচ আবহটা একদম ব্যক্তিগত। বিচের লিফটটা দারুণ বুদ্ধি, টেরেসের নাশতা মিস করা যাবে না, আর স্পা প্রতিটি টাকার মূল্য রাখে।",
+        en: "A premium resort that still feels personal. Breakfast by the sea is unmissable, and the spa is worth every taka.",
+        bn: "প্রিমিয়াম রিসোর্ট, অথচ আবহ একদম ব্যক্তিগত। সাগরপাড়ের নাশতা মিস করা যাবে না, আর স্পা প্রতিটি টাকার মূল্য রাখে।",
       },
     },
   ];
@@ -1007,8 +1003,8 @@ function ProSections({ lang, displayFont }: { lang: Lang; displayFont: string })
       icon: <Clock size={20} />,
       title: { en: "Good to know", bn: "আরও জানুন" },
       body: {
-        en: "Quiet hours run 11 PM – 7 AM. Smoking is welcome on balconies and in the garden smoking terrace. The beach club and pool are open May to October, weather permitting.",
-        bn: "রাত ১১টা – সকাল ৭টা নীরবতার সময়। বারান্দায় ও বাগানের স্মোকিং টেরেসে ধূমপান করা যায়। আবহাওয়া অনুকূলে থাকলে বিচ ক্লাব ও পুল মে থেকে অক্টোবর খোলা থাকে।",
+        en: "Quiet hours run from 11 PM to 7 AM. Please help us protect the coral and marine life — do not collect coral or shells from the beach. Pool and beach services depend on weather and sea conditions.",
+        bn: "রাত ১১টা থেকে সকাল ৭টা পর্যন্ত নীরবতার সময়। প্রবাল ও সামুদ্রিক প্রাণ রক্ষায় সৈকত থেকে প্রবাল বা ঝিনুক সংগ্রহ করবেন না। পুল ও বিচ সেবা আবহাওয়া ও সাগরের অবস্থার ওপর নির্ভর করে।",
       },
     },
   ];
@@ -1031,29 +1027,29 @@ function ProSections({ lang, displayFont }: { lang: Lang; displayFont: string })
     {
       q: { en: "Is breakfast included?", bn: "নাশতা কি অন্তর্ভুক্ত?" },
       a: {
-        en: "Yes — the Etna Suite and Sea View Deluxe include breakfast, served on the terrace from 6:30 to 10:30 AM. For other rooms it can be added at the hotel for ৳1,450 per person.",
-        bn: "হ্যাঁ — এটনা স্যুট ও সি ভিউ ডিলাক্সে নাশতা অন্তর্ভুক্ত, টেরেসে পরিবেশন সকাল ৬:৩০ থেকে ১০:৩০ পর্যন্ত। অন্য রুমে জনপ্রতি ৳১,৪৫০ দিয়ে হোটেলে যোগ করা যায়।",
+        en: "Yes — the Coral Sea Suite and Sea View Deluxe include breakfast, served by the sea from 6:30 to 10:30 AM. Guests in other rooms may add breakfast for ৳1,450 per person.",
+        bn: "হ্যাঁ — প্রবাল সাগর স্যুট ও সি ভিউ ডিলাক্সে নাশতা অন্তর্ভুক্ত; সাগরপাড়ে পরিবেশন সকাল ৬:৩০ থেকে ১০:৩০ পর্যন্ত। অন্য রুমের অতিথিরা জনপ্রতি ৳১,৪৫০ দিয়ে নাশতা যোগ করতে পারবেন।",
       },
     },
     {
-      q: { en: "How do I pay from Bangladesh?", bn: "বাংলাদেশ থেকে পেমেন্ট করব কীভাবে?" },
+      q: { en: "How can I pay?", bn: "পেমেন্ট কীভাবে করব?" },
       a: {
-        en: "Choose bKash or Nagad when you book on this page and pay in taka — the price you see is the price you pay, with no conversion surprises. Card and cash at the hotel also work.",
-        bn: "এই পেজে বুকিংয়ের সময় বিকাশ বা নগদ বেছে নিন, টাকায় পেমেন্ট করুন — যে দাম দেখছেন সেটাই দেবেন, রূপান্তরের কোনো চমক নেই। কার্ড ও হোটেলে নগদও চলবে।",
+        en: "Pay securely with bKash or Nagad when you book, or choose card or cash at the resort. The price shown is the price you pay — no hidden charges.",
+        bn: "বুকিংয়ের সময় বিকাশ বা নগদে নিরাপদে পেমেন্ট করুন, অথবা কার্ড কিংবা রিসোর্টে নগদ বেছে নিন। প্রদর্শিত দামই পরিশোধের দাম — কোনো লুকানো চার্জ নেই।",
       },
     },
     {
-      q: { en: "Is parking available?", bn: "পার্কিং আছে কি?" },
+      q: { en: "Do you help with arrival from the jetty?", bn: "জেটি থেকে আসতে সহায়তা করেন কি?" },
       a: {
-        en: "Yes — free private parking with valet service at the gate. Just arrive; our team takes the keys and brings the car back whenever you need it.",
-        bn: "হ্যাঁ — গেটে ভ্যালে সার্ভিসসহ ফ্রি প্রাইভেট পার্কিং। শুধু পৌঁছে যান; আমাদের টিম চাবি নিয়ে নেবে, দরকার হলেই গাড়ি ফিরিয়ে আনবে।",
+        en: "Yes. Share your boat arrival time when you book and our team will meet you at Saint Martin jetty and assist you to the resort.",
+        bn: "হ্যাঁ। বুকিংয়ের সময় নৌকার পৌঁছানোর সময় জানালে আমাদের টিম সেন্টমার্টিন জেটিতে আপনাকে গ্রহণ করে রিসোর্টে পৌঁছাতে সহায়তা করবে।",
       },
     },
     {
-      q: { en: "How do I get there from Catania Airport?", bn: "কাতানিয়া বিমানবন্দর থেকে কীভাবে আসব?" },
+      q: { en: "How do I reach Saint Martin?", bn: "সেন্টমার্টিনে কীভাবে পৌঁছাব?" },
       a: {
-        en: "Taormina is about 45 minutes from Catania Airport (CTA). We can arrange a private transfer — mention it when you book — or take the direct airport bus to Taormina and we will collect you from the stop.",
-        bn: "কাতানিয়া বিমানবন্দর (CTA) থেকে তাওরমিনা প্রায় ৪৫ মিনিট। প্রাইভেট ট্রান্সফারের ব্যবস্থা আমরা করতে পারি — বুকিংয়ের সময় জানান — অথবা সরাসরি এয়ারপোর্ট বাসে তাওরমিনায় এলে স্টপ থেকে আমরা নিয়ে আসব।",
+        en: "Travel to Teknaf or Cox's Bazar, then take a permitted boat or ship to Saint Martin, subject to government rules, season and sea conditions. Please confirm your sailing before booking and share the arrival time with us.",
+        bn: "টেকনাফ বা কক্সবাজার হয়ে সরকারি নিয়ম, মৌসুম ও সাগরের অবস্থা অনুযায়ী অনুমোদিত নৌকা বা জাহাজে সেন্টমার্টিন আসতে হয়। বুকিংয়ের আগে যাত্রা নিশ্চিত করে পৌঁছানোর সময় আমাদের জানান।",
       },
     },
   ];
@@ -1204,16 +1200,16 @@ function ProSections({ lang, displayFont }: { lang: Lang; displayFont: string })
             <ul className={`mt-5 space-y-3.5 text-[15px] ${bn ? "f-bn" : ""}`}>
               <li className="flex items-start gap-3">
                 <MapPin size={18} className="mt-0.5 shrink-0 text-[var(--accent)]" />
-                <span>Hotel Mongibello, Via Pirandello 21,<br />98039 Taormina ME, Sicilia, Italia</span>
+                <span>{bn ? "প্রবাল দ্বীপ রিসোর্ট, পশ্চিম সৈকত," : "Probal Dwip Resort, West Beach,"}<br />{bn ? "সেন্টমার্টিন দ্বীপ, টেকনাফ, কক্সবাজার" : "Saint Martin Island, Teknaf, Cox's Bazar"}</span>
               </li>
               <li>
-                <a href="tel:+3909420001957" className="inline-flex min-h-9 items-center gap-3 hover:text-[var(--accent)]">
-                  <Phone size={18} className="shrink-0 text-[var(--accent)]" /> +39 0942 000 1957
+                <a href="tel:+8801700000001" className="inline-flex min-h-9 items-center gap-3 hover:text-[var(--accent)]">
+                  <Phone size={18} className="shrink-0 text-[var(--accent)]" /> +880 1700-000001
                 </a>
               </li>
               <li>
-                <a href="mailto:stay@hotelmongibello.example" className="inline-flex min-h-9 items-center gap-3 hover:text-[var(--accent)]">
-                  <Mail size={18} className="shrink-0 text-[var(--accent)]" /> stay@hotelmongibello.example
+                <a href="mailto:stay@probaldwip.example" className="inline-flex min-h-9 items-center gap-3 hover:text-[var(--accent)]">
+                  <Mail size={18} className="shrink-0 text-[var(--accent)]" /> stay@probaldwip.example
                 </a>
               </li>
               <li className="flex items-start gap-3">
@@ -1222,11 +1218,11 @@ function ProSections({ lang, displayFont }: { lang: Lang; displayFont: string })
               </li>
               <li className="flex items-start gap-3">
                 <Car size={18} className="mt-0.5 shrink-0 text-[var(--accent)]" />
-                <span>{bn ? "কাতানিয়া বিমানবন্দর (CTA) থেকে প্রায় ৪৫ মিনিট · তাওরমিনা স্টেশন থেকে ১০ মিনিট" : "About 45 minutes from Catania Airport (CTA) · 10 minutes from Taormina station"}</span>
+                <span>{bn ? "সেন্টমার্টিন জেটি থেকে অল্প দূরত্ব · পৌঁছানোর সময় জানালে পিকআপ সহায়তা" : "A short distance from Saint Martin jetty · pickup assistance on request"}</span>
               </li>
             </ul>
             <a
-              href="https://www.google.com/maps/search/?api=1&query=Taormina%2C+Sicily%2C+Italy"
+              href="https://www.google.com/maps/search/?api=1&query=Saint+Martin+Island%2C+Bangladesh"
               target="_blank"
               rel="noreferrer"
               className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--accent)] px-6 text-sm font-semibold text-[var(--on-accent)]"
@@ -1257,33 +1253,33 @@ function InfoSections({ lang, displayFont }: { lang: Lang; displayFont: string }
   const t = UI[lang];
   const bn = lang === "bn";
   const menu: { name: { en: string; bn: string }; price: number }[] = [
-    { name: { en: "Arancini & Etna wine tasting", bn: "আরানচিনি ও এটনা ওয়াইন টেস্টিং" }, price: 3850 },
-    { name: { en: "Sicilian seafood dinner (per person)", bn: "সিসিলিয়ান সিফুড ডিনার (জনপ্রতি)" }, price: 7200 },
-    { name: { en: "Lemon granita & brioche breakfast", bn: "লেবু গ্রানিতা ও ব্রিওশ নাশতা" }, price: 1450 },
-    { name: { en: "Terrace aperitivo at sunset", bn: "সূর্যাস্তে টেরেস আপেরিতিভো" }, price: 2600 },
+    { name: { en: "Grilled coral fish & island salads", bn: "গ্রিল করা প্রবাল মাছ ও দ্বীপের সালাদ" }, price: 3850 },
+    { name: { en: "Saint Martin seafood dinner (per person)", bn: "সেন্টমার্টিন সিফুড ডিনার (জনপ্রতি)" }, price: 7200 },
+    { name: { en: "Island breakfast with fresh coconut", bn: "তাজা ডাবসহ দ্বীপের নাশতা" }, price: 1450 },
+    { name: { en: "Sunset mocktails & snacks", bn: "সূর্যাস্তের মকটেল ও স্ন্যাকস" }, price: 2600 },
   ];
   const spaList: { name: { en: string; bn: string }; price: number; mins: number }[] = [
-    { name: { en: "Volcanic stone massage", bn: "আগ্নেয় পাথরের ম্যাসাজ" }, price: 6800, mins: 90 },
-    { name: { en: "Citrus steam & salt scrub", bn: "সাইট্রাস স্টিম ও সল্ট স্ক্রাব" }, price: 5400, mins: 60 },
+    { name: { en: "Coral-stone relaxation massage", bn: "প্রবাল-পাথরের রিল্যাক্সেশন ম্যাসাজ" }, price: 6800, mins: 90 },
+    { name: { en: "Herbal steam & sea-salt scrub", bn: "ভেষজ স্টিম ও সামুদ্রিক লবণের স্ক্রাব" }, price: 5400, mins: 60 },
     { name: { en: "Couples candlelit ritual", bn: "দম্পতিদের মোমবাতি রিচুয়াল" }, price: 11900, mins: 120 },
   ];
   const exps: { icon: ReactNode; name: { en: string; bn: string }; desc: { en: string; bn: string }; price: number }[] = [
     {
       icon: <Waves size={20} />,
-      name: { en: "Ionian boat morning", bn: "আয়োনিয়ান নৌকা-সকাল" },
-      desc: { en: "Private boat to Isola Bella with swimming stops and a Sicilian picnic.", bn: "ইসোলা বেল্লায় প্রাইভেট নৌকা — সাঁতারের বিরতি আর সিসিলিয়ান পিকনিক।" },
+      name: { en: "Chera Dwip boat morning", bn: "ছেঁড়া দ্বীপে নৌকা-সকাল" },
+      desc: { en: "A guided boat trip toward Chera Dwip, subject to permission, tide and sea conditions, with time for photographs.", bn: "অনুমতি, জোয়ার-ভাটা ও সাগরের অবস্থা সাপেক্ষে ছেঁড়া দ্বীপের দিকে গাইডসহ নৌকা ভ্রমণ ও ছবি তোলার সময়।" },
       price: 9800,
     },
     {
       icon: <Sparkles size={20} />,
-      name: { en: "Etna sunset excursion", bn: "এটনা সূর্যাস্ত ভ্রমণ" },
-      desc: { en: "Guided drive up the volcano slopes, lava fields and a winery dinner on the way down.", bn: "আগ্নেয়গিরির ঢালে গাইডেড ড্রাইভ, লাভা ক্ষেত্র আর ফেরার পথে ওয়াইনারি ডিনার।" },
+      name: { en: "West Beach sunset walk", bn: "পশ্চিম সৈকতে সূর্যাস্ত-হাঁটা" },
+      desc: { en: "A gentle guided walk along the coral shore at golden hour, ending with tea as the sun sets.", bn: "সোনালি আলোয় প্রবাল তীর ধরে ধীর, গাইডসহ হাঁটা; সূর্যাস্তের সময় চা দিয়ে সমাপ্তি।" },
       price: 12500,
     },
     {
       icon: <UtensilsCrossed size={20} />,
-      name: { en: "Cook with Nonna Rosa", bn: "নন্না রোসার সঙ্গে রান্না" },
-      desc: { en: "Handmade pasta and cannoli in the palace kitchen, then lunch on the terrace.", bn: "প্যালেসের রান্নাঘরে হাতে তৈরি পাস্তা আর কানোলি, তারপর টেরেসে লাঞ্চ।" },
+      name: { en: "Island seafood cooking class", bn: "দ্বীপের সিফুড রান্নার ক্লাস" },
+      desc: { en: "Prepare fresh island seafood with our chef, then enjoy lunch together by the sea.", bn: "আমাদের শেফের সঙ্গে তাজা দ্বীপ-সিফুড রান্না শিখুন, তারপর সাগরপাড়ে একসঙ্গে লাঞ্চ উপভোগ করুন।" },
       price: 7600,
     },
   ];
@@ -1296,8 +1292,8 @@ function InfoSections({ lang, displayFont }: { lang: Lang; displayFont: string }
             <h2 className={`${displayFont} text-4xl font-semibold`}>{t.menuTitle}</h2>
             <p className={`mt-3 text-sm leading-relaxed text-[var(--dim)] ${bn ? "f-bn" : ""}`}>
               {bn
-                ? "টেরেস রেস্টুরেন্টে প্রতিদিন সন্ধ্যায় সিসিলিয়ান রান্না — নিজেদের বাগানের লেবু, সকালের ধরা মাছ, আর এটনার ঢালের ওয়াইন।"
-                : "The terrace restaurant serves Sicilian cooking every evening — lemons from our own garden, fish caught that morning, wines from Etna's slopes."}
+                ? "সাগরমুখী রেস্টুরেন্টে প্রতিদিন তাজা দ্বীপের রান্না — সকালের ধরা মাছ, স্থানীয় সবজি আর হালাল উপকরণে যত্নে তৈরি খাবার।"
+                : "Our sea-facing restaurant serves fresh island cooking every day — the morning's catch, local produce and carefully prepared halal dishes."}
             </p>
             <ul className="mt-5 divide-y divide-[var(--border)]">
               {menu.map((m) => (
